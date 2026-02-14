@@ -3,44 +3,220 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CLI Basics</title>
+    <title>CLI Basics - Command Line Guide</title>
     <link rel="stylesheet" href="/assets/css/style.css">
     <link rel="stylesheet" href="/assets/css/theme.css">
 </head>
 <body>
     <header>
-        <nav>
-            <ul>
-                <li><a href="../index.html">Home</a></li>
-                <li><a href="/pages/about.html">About</a></li>
-                <li><a href="/pages/basics.html">Basics</a></li>
-                <li><a href="/pages/file-system.html">File System</a></li>
-                <li><a href="/pages/git.html">Git</a></li>
-                <li><a href="/pages/tips.html">Tips</a></li>
-            </ul>
-        </nav>
+        <section class="header-content">
+            <h1 class="logo">CLI Guide</h1>
+            <nav>
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="/pages/about.html">About</a></li>
+                    <li><a href="/pages/basics.html" class="active">Basics</a></li>
+                    <li><a href="/pages/file-system.html">File System</a></li>
+                    <li><a href="/pages/git.html">Git</a></li>
+                    <li><a href="/pages/tips.html">Tips</a></li>
+                </ul>
+            </nav>
+        </section>
     </header>
+
     <main>
-        <section>
-            <article>
-                <h2>Basic CLI commands</h2>
-                <h2>This page provides information about basic CLI commands.</h2>
+        <section class="page-header">
+            <h1>Basic CLI Commands</h1>
+            <p class="subtitle">Essential commands every beginner should know</p>
+        </section>
+
+        <!-- pwd command -->
+        <section class="command-card">
+            <article class="command-header">
+                <h2><code class="command-name">pwd</code></h2>
+                <span class="command-full">Print Working Directory</span>
+            </article>
+            
+            <article class="command-content">
+                <section class="description">
+                    <h3>What does it do?</h3>
+                    <p>Shows the full path of the folder you are currently in. This is helpful when you need to know your exact location in the file system.</p>
+                </section>
+
+                <section class="example">
+                    <h3>Example:</h3>
+                    <article class="code-block">
+                        <code>$ pwd</code>
+                        <code class="output">/Users/yourname/Documents/projects</code>
+                    </article>
+                </section>
+
+                <section class="use-case">
+                    <h3>When to use it:</h3>
+                    <ul>
+                        <li>When you open the terminal and want to know where you are</li>
+                        <li>Before running commands that affect files</li>
+                        <li>To confirm you're in the right directory</li>
+                    </ul>
+                </section>
             </article>
         </section>
-        <section>
-            <article>
-                <h3>Navigation commands</h3>
-                <p>These commands help you navigate through the file system.</p>
-                <ul>
-                    <li><code>cd</code>: Change directory</li>
-                    <li><code>ls</code>: List directory contents</li>
-                    <li><code>pwd</code>: Print working directory</li>
-                </ul>
+
+        <!-- ls command -->
+        <section class="command-card">
+            <article class="command-header">
+                <h2><code class="command-name">ls</code></h2>
+                <span class="command-full">List Directory Contents</span>
             </article>
+            
+            <article class="command-content">
+                <section class="description">
+                    <h3>What does it do?</h3>
+                    <p>Shows all files and folders in your current directory. You can see what's available without opening a file explorer.</p>
+                </section>
+
+                <section class="example">
+                    <h3>Example:</h3>
+                    <article class="code-block">
+                        <code>$ ls</code>
+                        <code class="output">Documents  Downloads  Pictures  Music</code>
+                    </article>
+                    <article class="code-block">
+                        <code>$ ls -la</code>
+                        <code class="output">drwxr-xr-x  5 user  staff   160 Jan 15 10:30 Documents</code>
+                        <code class="output">drwxr-xr-x  3 user  staff    96 Jan 14 09:15 Downloads</code>
+                    </article>
+                </section>
+
+                <section class="use-case">
+                    <h3>Common options:</h3>
+                    <ul>
+                        <li><code>ls -l</code> - Shows detailed information (permissions, size, date)</li>
+                        <li><code>ls -a</code> - Shows hidden files (files starting with .)</li>
+                        <li><code>ls -la</code> - Combines both: detailed list with hidden files</li>
+                    </ul>
+                </section>
+            </article>
+        </section>
+
+        <!-- cd command -->
+        <section class="command-card">
+            <article class="command-header">
+                <h2><code class="command-name">cd</code></h2>
+                <span class="command-full">Change Directory</span>
+            </article>
+            
+            <article class="command-content">
+                <section class="description">
+                    <h3>What does it do?</h3>
+                    <p>Moves you to a different folder. This is how you navigate through your file system in the terminal.</p>
+                </section>
+
+                <section class="example">
+                    <h3>Example:</h3>
+                    <article class="code-block">
+                        <code>$ cd Documents</code>
+                        <code class="comment"># Moves into the Documents folder</code>
+                    </article>
+                    <article class="code-block">
+                        <code>$ cd ..</code>
+                        <code class="comment"># Goes up one folder level</code>
+                    </article>
+                    <article class="code-block">
+                        <code>$ cd ~</code>
+                        <code class="comment"># Goes to your home directory</code>
+                    </article>
+                </section>
+
+                <section class="use-case">
+                    <h3>Common uses:</h3>
+                    <ul>
+                        <li><code>cd foldername</code> - Enter a folder</li>
+                        <li><code>cd ..</code> - Go back to parent folder</li>
+                        <li><code>cd ~</code> - Go to home directory</li>
+                        <li><code>cd /</code> - Go to root directory</li>
+                    </ul>
+                </section>
+            </article>
+        </section>
+
+        <!-- clear command -->
+        <section class="command-card">
+            <article class="command-header">
+                <h2><code class="command-name">clear</code></h2>
+                <span class="command-full">Clear Terminal Screen</span>
+            </article>
+            
+            <article class="command-content">
+                <section class="description">
+                    <h3>What does it do?</h3>
+                    <p>Clears all text from the terminal window. Your command history is still saved, but the screen looks clean and fresh.</p>
+                </section>
+
+                <section class="example">
+                    <h3>Example:</h3>
+                    <article class="code-block">
+                        <code>$ clear</code>
+                        <code class="comment"># Terminal screen is now empty</code>
+                    </article>
+                </section>
+
+                <section class="use-case">
+                    <h3>When to use it:</h3>
+                    <ul>
+                        <li>When your terminal feels cluttered</li>
+                        <li>Before starting a new task</li>
+                        <li>Shortcut: <code>Ctrl + L</code> (Mac/Linux) or <code>Ctrl + L</code> (Windows)</li>
+                    </ul>
+                </section>
+            </article>
+        </section>
+
+        <!-- man/help command -->
+        <section class="command-card">
+            <article class="command-header">
+                <h2><code class="command-name">man</code> / <code class="command-name">--help</code></h2>
+                <span class="command-full">Manual / Help</span>
+            </article>
+            
+            <article class="command-content">
+                <section class="description">
+                    <h3>What does it do?</h3>
+                    <p>Shows documentation for any command. This is your built-in help system when you forget how a command works.</p>
+                </section>
+
+                <section class="example">
+                    <h3>Example:</h3>
+                    <article class="code-block">
+                        <code>$ man ls</code>
+                        <code class="comment"># Opens the manual for the ls command</code>
+                    </article>
+                    <article class="code-block">
+                        <code>$ ls --help</code>
+                        <code class="comment"># Shows quick help for ls command</code>
+                    </article>
+                </section>
+
+                <section class="use-case">
+                    <h3>When to use it:</h3>
+                    <ul>
+                        <li>When you forget what options a command has</li>
+                        <li>To learn about a new command</li>
+                        <li>Press <code>q</code> to exit the manual page</li>
+                    </ul>
+                </section>
+            </article>
+        </section>
+
+        <section class="next-steps">
+            <h2>Ready for more?</h2>
+            <p>Now that you know the basics, learn how to work with files and folders.</p>
+            <a href="/pages/file-system.html" class="btn-primary">Go to File System Commands →</a>
         </section>
     </main>
+
     <footer>
-        <p>&copy; 2026 CLI Info and Help Page</p>
+        <p>&copy; 2026 CLI Guide | Made for beginners by beginners</p>
     </footer>
 </body>
 </html>

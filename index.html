@@ -3,32 +3,128 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Info and help page for CLI commandoline</title>
-    <link rel="stylesheet" href="/assets/css/style.css">
+    <meta name="description" content="Learn CLI commands - A beginner-friendly guide to the terminal and command line">
+    <title>CLI Guide - Terminal Commands for Beginners</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/theme.css">
 </head>
 <body>
     <header>
-        <nav>
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="/pages/about.html">About</a></li>
-                <li><a href="/pages/basics.html">Basics</a></li>
-                <li><a href="/pages/file-system.html">File System</a></li>
-                <li><a href="/pages/git.html">Git</a></li>
-                <li><a href="/pages/tips.html">Tips</a></li>
-            </ul>
-        </nav>
+        <section class="header-content">
+            <h1 class="logo">CLI GUIDE</h1>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="pages/about.html">About</a></li>
+                    <li><a href="pages/basics.html">Basics</a></li>
+                    <li><a href="pages/file-system.html">File System</a></li>
+                    <li><a href="pages/git.html">Git</a></li>
+                    <li><a href="pages/tips.html">Tips</a></li>
+                </ul>
+            </nav>
+        </section>
     </header>
+
     <main>
-        <section>
-            <article>
-                <h2>Info and help page for CLI commandoline</h2>
-                <p>This page provides information and help for using the CLI commandline interface.</p>
+        <section class="page-header">
+            <h1>Learn Terminal Commands</h1>
+            <p class="subtitle">
+                A complete guide to the CLI (Command Line Interface) for beginners.
+                Learn the most important commands to navigate and work efficiently in the terminal.
+            </p>
+        </section>
+
+        <section class="search-container">
+            <input 
+                type="text" 
+                class="search-box" 
+                id="commandSearch" 
+                placeholder="Search for commands... (e.g. 'ls', 'git', 'mkdir')"
+                aria-label="Search commands"
+            >
+        </section>
+
+        <section class="tip-section">
+            <header class="section-header">
+                <h2>Get Started</h2>
+                <p>Choose a category and start learning</p>
+            </header>
+
+            <section class="tips-grid">
+                <a href="pages/basics.html" style="text-decoration: none;">
+                    <article class="tip-card">
+                        <section class="shortcut-key">
+                            <span style="font-size: 3rem;">📁</span>
+                        </section>
+                        <h3>Basic Navigation</h3>
+                        <p>Learn to navigate the file system with pwd, ls, and cd. Perfect starting point for beginners.</p>
+                    </article>
+                </a>
+
+                <a href="pages/file-system.html" style="text-decoration: none;">
+                    <article class="tip-card">
+                        <section class="shortcut-key">
+                            <span style="font-size: 3rem;">🗂️</span>
+                        </section>
+                        <h3>File Management</h3>
+                        <p>Create, copy, move, and delete files and folders with mkdir, touch, cp, mv, and rm.</p>
+                    </article>
+                </a>
+
+                <a href="pages/git.html" style="text-decoration: none;">
+                    <article class="tip-card">
+                        <section class="shortcut-key">
+                            <span style="font-size: 3rem;">🔀</span>
+                        </section>
+                        <h3>Git Version Control</h3>
+                        <p>Get started with Git - learn commit, push, pull, and collaborate with other developers.</p>
+                    </article>
+                </a>
+
+                <a href="pages/tips.html" style="text-decoration: none;">
+                    <article class="tip-card">
+                        <section class="shortcut-key">
+                            <span style="font-size: 3rem;">⚡</span>
+                        </section>
+                        <h3>Tips & Tricks</h3>
+                        <p>Keyboard shortcuts, pro tips, and common mistakes to avoid. Become more efficient in the terminal.</p>
+                    </article>
+                </a>
+            </section>
+        </section>
+
+        <section class="pro-tips">
+            <article class="pro-tip-card">
+                <h3>💡 Why Learn CLI?</h3>
+                <p>
+                    The command line is a powerful tool that gives you complete control over your computer.
+                    Many development tools, servers, and automation scripts require CLI knowledge.
+                    By learning the terminal, you become a more efficient developer.
+                </p>
+            </article>
+
+            <article class="pro-tip-card">
+                <h3>🎯 What Will You Learn?</h3>
+                <p>
+                    This guide covers the most commonly used commands for navigation, file management, and Git.
+                    All commands are explained with examples, use cases, and common mistakes to avoid.
+                    Perfect for students, beginners, and anyone wanting to become more confident with the terminal.
+                </p>
             </article>
         </section>
+
+        <section class="next-steps">
+            <h2>Ready to Start?</h2>
+            <p>Begin with the basic commands and work your way up</p>
+            <a href="pages/basics.html" class="btn-primary">Start Learning →</a>
+        </section>
     </main>
+
     <footer>
-        <p>&copy; 2026 CLI Info and Help Page</p>
+        <p>&copy; 2026 CLI Guide | Made by students for students</p>
     </footer>
+
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/search.js"></script>
 </body>
 </html>

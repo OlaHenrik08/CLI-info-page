@@ -3,47 +3,317 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Info and help page for CLI commandoline</title>
-    <link rel="stylesheet" href="/assets/css/style.css">
-    <link rel="stylesheet" href="/assets/css/theme.css">
+    <title>File System Commands - CLI Guide</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/theme.css">
 </head>
 <body>
     <header>
-        <nav>
-            <ul>
-                <li><a href="../index.html">Home</a></li>
-                <li><a href="/pages/about.html">About</a></li>
-                <li><a href="/pages/basics.html">Basics</a></li>
-                <li><a href="/pages/file-system.html">File System</a></li>
-                <li><a href="/pages/git.html">Git</a></li>
-                <li><a href="/pages/tips.html">Tips</a></li>
-            </ul>
-        </nav>
+        <section class="header-content">
+            <h1 class="logo">CLI GUIDE</h1>
+            <nav>
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="basics.html">Basics</a></li>
+                    <li><a href="file-system.html" class="active">File System</a></li>
+                    <li><a href="git.html">Git</a></li>
+                    <li><a href="tips.html">Tips</a></li>
+                </ul>
+            </nav>
+        </section>
     </header>
 
     <main>
-        <h1>File & Folder Commands</h1>
+        <section class="page-header">
+            <h1>File System Commands</h1>
+            <p class="subtitle">Learn to create, copy, move, and delete files and folders</p>
+        </section>
 
-        <section>
-            <article>
-                <h2>Managing Files and Folders</h2>
-                <p>
-                    These commands are used to create, delete, move, and copy files and directories.
-                </p>
+        <!-- mkdir command -->
+        <article class="command-card">
+            <header class="command-header">
+                <h2><code class="command-name">mkdir</code></h2>
+                <span class="command-full">Make Directory</span>
+            </header>
+            
+            <section class="command-content">
+                <section class="description">
+                    <h3>What does it do?</h3>
+                    <p>Creates a new directory (folder). This is how you make folders in the terminal without using a file explorer.</p>
+                </section>
 
-                <ul>
-                    <li><strong>mkdir</strong> - Create a new folder</li>
-                    <li><strong>touch</strong> - Create a new file</li>
-                    <li><strong>rm</strong> - Remove files or folders</li>
-                    <li><strong>cp</strong> - Copy files</li>
-                    <li><strong>mv</strong> - Move or rename files</li>
-                </ul>
-            </article>
+                <section class="example">
+                    <h3>Example:</h3>
+                    <article class="code-block">
+                        <code>$ mkdir new-project</code>
+                        <code class="comment"># Creates a folder called "new-project"</code>
+                    </article>
+                    <article class="code-block">
+                        <code>$ mkdir -p projects/web/portfolio</code>
+                        <code class="comment"># Creates multiple directories at once (-p creates parent directories)</code>
+                    </article>
+                </section>
+
+                <section class="use-case">
+                    <h3>When to use it:</h3>
+                    <ul>
+                        <li>When starting a new project</li>
+                        <li>To organize files in structured folders</li>
+                        <li>Create folder structures for web projects (assets, css, js, etc.)</li>
+                    </ul>
+                </section>
+
+                <section class="use-case">
+                    <h3>Common options:</h3>
+                    <ul>
+                        <li><code>mkdir -p</code> - Creates parent directories if they don't exist</li>
+                        <li><code>mkdir -v</code> - Verbose mode (shows what's happening)</li>
+                    </ul>
+                </section>
+            </section>
+        </article>
+
+        <!-- touch command -->
+        <article class="command-card">
+            <header class="command-header">
+                <h2><code class="command-name">touch</code></h2>
+                <span class="command-full">Create Empty File</span>
+            </header>
+            
+            <section class="command-content">
+                <section class="description">
+                    <h3>What does it do?</h3>
+                    <p>Creates a new empty file. Fast way to create files without opening an editor. On Windows you can use <code>echo. > filename.txt</code> instead.</p>
+                </section>
+
+                <section class="example">
+                    <h3>Example:</h3>
+                    <article class="code-block">
+                        <code>$ touch index.html</code>
+                        <code class="comment"># Creates an empty HTML file</code>
+                    </article>
+                    <article class="code-block">
+                        <code>$ touch style.css script.js README.md</code>
+                        <code class="comment"># Creates multiple files at once</code>
+                    </article>
+                </section>
+
+                <section class="use-case">
+                    <h3>When to use it:</h3>
+                    <ul>
+                        <li>Quickly create placeholder files</li>
+                        <li>Set up file structure for a new project</li>
+                        <li>Update timestamp on existing files</li>
+                    </ul>
+                </section>
+            </section>
+        </article>
+
+        <!-- cp command -->
+        <article class="command-card">
+            <header class="command-header">
+                <h2><code class="command-name">cp</code></h2>
+                <span class="command-full">Copy</span>
+            </header>
+            
+            <section class="command-content">
+                <section class="description">
+                    <h3>What does it do?</h3>
+                    <p>Copies files or folders to a new location. The original remains intact.</p>
+                </section>
+
+                <section class="example">
+                    <h3>Example:</h3>
+                    <article class="code-block">
+                        <code>$ cp file.txt backup.txt</code>
+                        <code class="comment"># Copies file.txt to backup.txt</code>
+                    </article>
+                    <article class="code-block">
+                        <code>$ cp file.txt /path/to/another/folder/</code>
+                        <code class="comment"># Copies the file to another folder</code>
+                    </article>
+                    <article class="code-block">
+                        <code>$ cp -r folder/ backup-folder/</code>
+                        <code class="comment"># Copies entire folder with all contents (-r = recursive)</code>
+                    </article>
+                </section>
+
+                <section class="use-case">
+                    <h3>When to use it:</h3>
+                    <ul>
+                        <li>Create backups of important files</li>
+                        <li>Duplicate projects or configuration files</li>
+                        <li>Copy files between folders</li>
+                    </ul>
+                </section>
+
+                <section class="use-case">
+                    <h3>Common options:</h3>
+                    <ul>
+                        <li><code>cp -r</code> - Copy folders recursively (with all contents)</li>
+                        <li><code>cp -v</code> - Verbose (show what's being copied)</li>
+                        <li><code>cp -i</code> - Interactive (ask before overwriting)</li>
+                    </ul>
+                </section>
+            </section>
+        </article>
+
+        <!-- mv command -->
+        <article class="command-card">
+            <header class="command-header">
+                <h2><code class="command-name">mv</code></h2>
+                <span class="command-full">Move / Rename</span>
+            </header>
+            
+            <section class="command-content">
+                <section class="description">
+                    <h3>What does it do?</h3>
+                    <p>Moves files to a new location OR renames them. The original disappears (it's moved, not copied).</p>
+                </section>
+
+                <section class="example">
+                    <h3>Example:</h3>
+                    <article class="code-block">
+                        <code>$ mv oldname.txt newname.txt</code>
+                        <code class="comment"># Renames the file</code>
+                    </article>
+                    <article class="code-block">
+                        <code>$ mv file.txt ../another-folder/</code>
+                        <code class="comment"># Moves the file to another folder</code>
+                    </article>
+                    <article class="code-block">
+                        <code>$ mv *.txt documents/</code>
+                        <code class="comment"># Moves all .txt files to the documents folder</code>
+                    </article>
+                </section>
+
+                <section class="use-case">
+                    <h3>When to use it:</h3>
+                    <ul>
+                        <li>Rename files or folders</li>
+                        <li>Reorganize file structure</li>
+                        <li>Move files to the correct location</li>
+                    </ul>
+                </section>
+
+                <section class="use-case">
+                    <h3>Common options:</h3>
+                    <ul>
+                        <li><code>mv -i</code> - Interactive (ask before overwriting)</li>
+                        <li><code>mv -v</code> - Verbose (show what's happening)</li>
+                        <li><code>mv -n</code> - No clobber (don't overwrite existing files)</li>
+                    </ul>
+                </section>
+            </section>
+        </article>
+
+        <!-- rm command -->
+        <article class="command-card">
+            <header class="command-header">
+                <h2><code class="command-name">rm</code></h2>
+                <span class="command-full">Remove</span>
+            </header>
+            
+            <section class="command-content">
+                <section class="description">
+                    <h3>⚠️ What does it do?</h3>
+                    <p>Deletes files or folders PERMANENTLY. There is no recycle bin - when it's gone, it's gone! Be extra careful with this command.</p>
+                </section>
+
+                <section class="example">
+                    <h3>Example:</h3>
+                    <article class="code-block">
+                        <code>$ rm file.txt</code>
+                        <code class="comment"># Deletes the file permanently</code>
+                    </article>
+                    <article class="code-block">
+                        <code>$ rm -i file.txt</code>
+                        <code class="comment"># Asks for confirmation first (-i is safer)</code>
+                    </article>
+                    <article class="code-block">
+                        <code>$ rm -r folder/</code>
+                        <code class="comment"># Deletes entire folder with all contents (-r = recursive)</code>
+                    </article>
+                    <article class="code-block danger">
+                        <code>$ rm -rf /</code>
+                        <code class="comment error"># ❌ NEVER DO THIS! Deletes your ENTIRE system</code>
+                    </article>
+                </section>
+
+                <section class="use-case">
+                    <h3>When to use it:</h3>
+                    <ul>
+                        <li>Delete files you no longer need</li>
+                        <li>Clean up old projects</li>
+                        <li>Remove temporary files</li>
+                    </ul>
+                </section>
+
+                <section class="use-case">
+                    <h3>Common options:</h3>
+                    <ul>
+                        <li><code>rm -i</code> - Interactive (ask before deleting - RECOMMENDED)</li>
+                        <li><code>rm -r</code> - Recursive (delete folders and contents)</li>
+                        <li><code>rm -f</code> - Force (forces deletion without asking - DANGEROUS)</li>
+                        <li><code>rm -rf</code> - Combination (EXTREMELY DANGEROUS)</li>
+                    </ul>
+                </section>
+
+                <article class="tip-advice">
+                    <strong>💡 Pro-tip:</strong> Always use <code>ls</code> first to see what's in the folder.
+                    Use <code>rm -i</code> to get confirmation. ALWAYS double-check before pressing Enter!
+                </article>
+            </section>
+        </article>
+
+        <!-- cat command -->
+        <article class="command-card">
+            <header class="command-header">
+                <h2><code class="command-name">cat</code></h2>
+                <span class="command-full">Concatenate / Display File</span>
+            </header>
+            
+            <section class="command-content">
+                <section class="description">
+                    <h3>What does it do?</h3>
+                    <p>Displays the contents of a file directly in the terminal. Perfect for quickly checking what's in a file.</p>
+                </section>
+
+                <section class="example">
+                    <h3>Example:</h3>
+                    <article class="code-block">
+                        <code>$ cat README.md</code>
+                        <code class="comment"># Displays the contents of README.md</code>
+                    </article>
+                    <article class="code-block">
+                        <code>$ cat file1.txt file2.txt > combined.txt</code>
+                        <code class="comment"># Combines two files into one new file</code>
+                    </article>
+                </section>
+
+                <section class="use-case">
+                    <h3>When to use it:</h3>
+                    <ul>
+                        <li>Quickly view the contents of small files</li>
+                        <li>Combine multiple files</li>
+                        <li>Debug configuration files</li>
+                    </ul>
+                </section>
+            </section>
+        </article>
+
+        <section class="next-steps">
+            <h2>Next Steps</h2>
+            <p>Now that you can manage files, learn Git for version control</p>
+            <a href="git.html" class="btn-primary">Go to Git Commands →</a>
         </section>
     </main>
 
     <footer>
-        <p>&copy; 2026 CLI Info and Help Page</p>
+        <p>&copy; 2026 CLI Guide | Made by students for students</p>
     </footer>
+
+    <script src="../assets/js/main.js"></script>
 </body>
 </html>

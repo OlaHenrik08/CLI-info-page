@@ -1,0 +1,253 @@
+{
+  "commands": [
+    {
+      "id": "pwd",
+      "name": "pwd",
+      "fullName": "Print Working Directory",
+      "category": "navigation",
+      "description": "Shows the full path of the folder you are currently in.",
+      "example": "pwd",
+      "output": "/Users/yourname/Documents/projects",
+      "useCases": [
+        "When you open the terminal and want to know where you are",
+        "Before running commands that affect files",
+        "To confirm you're in the right directory"
+      ],
+      "platform": "all"
+    },
+    {
+      "id": "ls",
+      "name": "ls",
+      "fullName": "List Directory Contents",
+      "category": "navigation",
+      "description": "Shows all files and folders in your current directory.",
+      "example": "ls -la",
+      "output": "Documents  Downloads  Pictures  Music",
+      "options": [
+        {
+          "flag": "-l",
+          "description": "Shows detailed information (permissions, size, date)"
+        },
+        {
+          "flag": "-a",
+          "description": "Shows hidden files (files starting with .)"
+        },
+        {
+          "flag": "-la",
+          "description": "Combines both: detailed list with hidden files"
+        }
+      ],
+      "useCases": [
+        "To see what files are in a directory",
+        "To check if a file exists before working with it",
+        "To see file permissions and sizes"
+      ],
+      "platform": "unix"
+    },
+    {
+      "id": "cd",
+      "name": "cd",
+      "fullName": "Change Directory",
+      "category": "navigation",
+      "description": "Moves you to a different folder.",
+      "example": "cd Documents",
+      "useCases": [
+        "Navigate to a specific folder",
+        "Go back to parent directory with 'cd ..'",
+        "Go to home directory with 'cd ~'"
+      ],
+      "platform": "all"
+    },
+    {
+      "id": "mkdir",
+      "name": "mkdir",
+      "fullName": "Make Directory",
+      "category": "file-system",
+      "description": "Creates a new folder.",
+      "example": "mkdir new-project",
+      "useCases": [
+        "Create a new project folder",
+        "Organize files into directories",
+        "Set up folder structure"
+      ],
+      "platform": "all"
+    },
+    {
+      "id": "touch",
+      "name": "touch",
+      "fullName": "Create File",
+      "category": "file-system",
+      "description": "Creates a new empty file.",
+      "example": "touch index.html",
+      "useCases": [
+        "Create a new file quickly",
+        "Update file timestamp",
+        "Create placeholder files"
+      ],
+      "platform": "unix"
+    },
+    {
+      "id": "rm",
+      "name": "rm",
+      "fullName": "Remove",
+      "category": "file-system",
+      "description": "Permanently deletes files or folders. Use with caution!",
+      "example": "rm file.txt",
+      "options": [
+        {
+          "flag": "-r",
+          "description": "Remove directories and their contents recursively"
+        },
+        {
+          "flag": "-f",
+          "description": "Force removal without confirmation"
+        }
+      ],
+      "warning": "This command permanently deletes files. There is no undo or trash bin.",
+      "useCases": [
+        "Delete files you no longer need",
+        "Remove old project folders",
+        "Clean up temporary files"
+      ],
+      "platform": "all"
+    },
+    {
+      "id": "cp",
+      "name": "cp",
+      "fullName": "Copy",
+      "category": "file-system",
+      "description": "Copies files or folders to a new location.",
+      "example": "cp file.txt backup.txt",
+      "useCases": [
+        "Create backups of files",
+        "Duplicate files to different locations",
+        "Copy entire directories with -r flag"
+      ],
+      "platform": "all"
+    },
+    {
+      "id": "mv",
+      "name": "mv",
+      "fullName": "Move",
+      "category": "file-system",
+      "description": "Moves or renames files and folders.",
+      "example": "mv oldname.txt newname.txt",
+      "useCases": [
+        "Rename files",
+        "Move files to different folders",
+        "Organize your file structure"
+      ],
+      "platform": "all"
+    },
+    {
+      "id": "git-init",
+      "name": "git init",
+      "fullName": "Initialize Git Repository",
+      "category": "git",
+      "description": "Creates a new Git repository in the current directory.",
+      "example": "git init",
+      "useCases": [
+        "Start tracking a new project with Git",
+        "Convert existing project to Git repository"
+      ],
+      "platform": "all"
+    },
+    {
+      "id": "git-status",
+      "name": "git status",
+      "fullName": "Git Status",
+      "category": "git",
+      "description": "Shows the current state of your Git repository.",
+      "example": "git status",
+      "useCases": [
+        "See which files have been modified",
+        "Check which files are staged for commit",
+        "See current branch name"
+      ],
+      "platform": "all"
+    },
+    {
+      "id": "git-add",
+      "name": "git add",
+      "fullName": "Git Add",
+      "category": "git",
+      "description": "Stages files for commit.",
+      "example": "git add .",
+      "options": [
+        {
+          "flag": ".",
+          "description": "Add all changed files"
+        },
+        {
+          "flag": "filename",
+          "description": "Add specific file"
+        }
+      ],
+      "useCases": [
+        "Prepare files to be committed",
+        "Stage specific changes",
+        "Add all changes at once"
+      ],
+      "platform": "all"
+    },
+    {
+      "id": "git-commit",
+      "name": "git commit",
+      "fullName": "Git Commit",
+      "category": "git",
+      "description": "Saves staged changes with a message.",
+      "example": "git commit -m \"Add new feature\"",
+      "useCases": [
+        "Save your work with a descriptive message",
+        "Create a checkpoint in your project history",
+        "Document what changes were made"
+      ],
+      "platform": "all"
+    },
+    {
+      "id": "git-push",
+      "name": "git push",
+      "fullName": "Git Push",
+      "category": "git",
+      "description": "Uploads your commits to a remote repository (like GitHub).",
+      "example": "git push origin main",
+      "useCases": [
+        "Share your code with others",
+        "Back up your work to GitHub",
+        "Deploy changes to production"
+      ],
+      "platform": "all"
+    },
+    {
+      "id": "git-pull",
+      "name": "git pull",
+      "fullName": "Git Pull",
+      "category": "git",
+      "description": "Downloads and merges changes from a remote repository.",
+      "example": "git pull origin main",
+      "useCases": [
+        "Get latest changes from team members",
+        "Update your local repository",
+        "Sync with remote before pushing"
+      ],
+      "platform": "all"
+    }
+  ],
+  "categories": [
+    {
+      "id": "navigation",
+      "name": "Navigation",
+      "description": "Commands for moving around the file system"
+    },
+    {
+      "id": "file-system",
+      "name": "File System",
+      "description": "Commands for managing files and folders"
+    },
+    {
+      "id": "git",
+      "name": "Git",
+      "description": "Version control commands for Git"
+    }
+  ]
+}

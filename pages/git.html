@@ -3,49 +3,365 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Info and help page for CLI commandoline</title>
-    <link rel="stylesheet" href="/assets/css/style.css">
-    <link rel="stylesheet" href="/assets/css/theme.css">
+    <title>Git Commands - CLI Guide</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/theme.css">
 </head>
 <body>
     <header>
-        <nav>
-            <ul>
-                <li><a href="../index.html">Home</a></li>
-                <li><a href="/pages/about.html">About</a></li>
-                <li><a href="/pages/basics.html">Basics</a></li>
-                <li><a href="/pages/file-system.html">File System</a></li>
-                <li><a href="/pages/git.html">Git</a></li>
-                <li><a href="/pages/tips.html">Tips</a></li>
-            </ul>
-        </nav>
+        <section class="header-content">
+            <h1 class="logo">CLI GUIDE</h1>
+            <nav>
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="basics.html">Basics</a></li>
+                    <li><a href="file-system.html">File System</a></li>
+                    <li><a href="git.html" class="active">Git</a></li>
+                    <li><a href="tips.html">Tips</a></li>
+                </ul>
+            </nav>
+        </section>
     </header>
 
     <main>
+        <section class="page-header">
+            <h1>Git Version Control</h1>
+            <p class="subtitle">Learn Git - the tool that lets you track changes and collaborate with others</p>
+        </section>
 
-        <h1>Git Commands</h1>
+        <article class="pro-tip-card" style="margin-bottom: 2rem;">
+            <h3>What is Git?</h3>
+            <p>
+                Git is a version control system that lets you track changes in your code over time.
+                It's like "Ctrl+Z" on steroids - you can always go back to previous versions.
+                GitHub, GitLab, and Bitbucket use Git to store and share code.
+            </p>
+        </article>
 
-        <section>
-            <article>
-                <h2>Getting Started with Git</h2>
-                <p>
-                    Git is a version control system used to track changes in code and collaborate with others.
-                </p>
+        <!-- git init -->
+        <article class="command-card">
+            <header class="command-header">
+                <h2><code class="command-name">git init</code></h2>
+                <span class="command-full">Initialize Repository</span>
+            </header>
+            
+            <section class="command-content">
+                <section class="description">
+                    <h3>What does it do?</h3>
+                    <p>Starts a new Git repository in the current folder. This is the first thing you do when you want to start using Git in a project.</p>
+                </section>
 
+                <section class="example">
+                    <h3>Example:</h3>
+                    <article class="code-block">
+                        <code>$ cd my-project</code>
+                        <code>$ git init</code>
+                        <code class="output">Initialized empty Git repository in /Users/name/my-project/.git/</code>
+                    </article>
+                </section>
+
+                <section class="use-case">
+                    <h3>When to use it:</h3>
+                    <ul>
+                        <li>First time setting up Git in a new project</li>
+                        <li>When you want to start tracking changes</li>
+                        <li>Before you can use other Git commands</li>
+                    </ul>
+                </section>
+            </section>
+        </article>
+
+        <!-- git status -->
+        <article class="command-card">
+            <header class="command-header">
+                <h2><code class="command-name">git status</code></h2>
+                <span class="command-full">Check Repository Status</span>
+            </header>
+            
+            <section class="command-content">
+                <section class="description">
+                    <h3>What does it do?</h3>
+                    <p>Shows you the status of your repository - which files have been modified, which are staged, and which branch you're on.</p>
+                </section>
+
+                <section class="example">
+                    <h3>Example:</h3>
+                    <article class="code-block">
+                        <code>$ git status</code>
+                        <code class="output">On branch main</code>
+                        <code class="output">Changes not staged for commit:</code>
+                        <code class="output">  modified:   index.html</code>
+                        <code class="output">  modified:   style.css</code>
+                        <code class="output">Untracked files:</code>
+                        <code class="output">  script.js</code>
+                    </article>
+                </section>
+
+                <section class="use-case">
+                    <h3>When to use it:</h3>
+                    <ul>
+                        <li>Before committing to see what has changed</li>
+                        <li>Check if there's anything to push to GitHub</li>
+                        <li>See which branch you're working on</li>
+                    </ul>
+                </section>
+
+                <article class="tip-advice">
+                    <strong>💡 Pro-tip:</strong> Use <code>git status</code> often! It's the command you'll use the most.
+                </article>
+            </section>
+        </article>
+
+        <!-- git add -->
+        <article class="command-card">
+            <header class="command-header">
+                <h2><code class="command-name">git add</code></h2>
+                <span class="command-full">Stage Changes</span>
+            </header>
+            
+            <section class="command-content">
+                <section class="description">
+                    <h3>What does it do?</h3>
+                    <p>Adds files to the "staging area" - making them ready to be committed. You must always "add" before you "commit".</p>
+                </section>
+
+                <section class="example">
+                    <h3>Example:</h3>
+                    <article class="code-block">
+                        <code>$ git add index.html</code>
+                        <code class="comment"># Adds one specific file</code>
+                    </article>
+                    <article class="code-block">
+                        <code>$ git add .</code>
+                        <code class="comment"># Adds ALL changed files (most commonly used)</code>
+                    </article>
+                    <article class="code-block">
+                        <code>$ git add *.css</code>
+                        <code class="comment"># Adds all CSS files</code>
+                    </article>
+                </section>
+
+                <section class="use-case">
+                    <h3>When to use it:</h3>
+                    <ul>
+                        <li>After you've changed files and want to save the changes</li>
+                        <li>Before each commit</li>
+                        <li>When you want to choose specific files to commit</li>
+                    </ul>
+                </section>
+
+                <section class="use-case">
+                    <h3>Common options:</h3>
+                    <ul>
+                        <li><code>git add .</code> - Add all files in current directory</li>
+                        <li><code>git add -A</code> - Add all files in entire project</li>
+                        <li><code>git add -p</code> - Interactive mode (choose what to add)</li>
+                    </ul>
+                </section>
+            </section>
+        </article>
+
+        <!-- git commit -->
+        <article class="command-card">
+            <header class="command-header">
+                <h2><code class="command-name">git commit</code></h2>
+                <span class="command-full">Save Changes</span>
+            </header>
+            
+            <section class="command-content">
+                <section class="description">
+                    <h3>What does it do?</h3>
+                    <p>Saves your staged changes with a descriptive message. This is a "checkpoint" in your project's history.</p>
+                </section>
+
+                <section class="example">
+                    <h3>Example:</h3>
+                    <article class="code-block">
+                        <code>$ git commit -m "Add contact form"</code>
+                        <code class="comment"># -m lets you write the message directly</code>
+                    </article>
+                    <article class="code-block">
+                        <code>$ git commit -m "Fix: Correct navigation bug"</code>
+                        <code class="comment"># Good practice: start with what type of change it is</code>
+                    </article>
+                    <article class="code-block">
+                        <code>$ git commit -am "Update README"</code>
+                        <code class="comment"># -a adds and commits in one operation</code>
+                    </article>
+                </section>
+
+                <section class="use-case">
+                    <h3>When to use it:</h3>
+                    <ul>
+                        <li>After completing a feature or fixing a bug</li>
+                        <li>When you have a logical "package" of changes</li>
+                        <li>Before switching to another branch</li>
+                    </ul>
+                </section>
+
+                <section class="use-case">
+                    <h3>Tips for good commit messages:</h3>
+                    <ul>
+                        <li>Use present tense: "Add" not "Added"</li>
+                        <li>Be descriptive: "Fix: Correct validation" not "fixed something"</li>
+                        <li>Keep them short but informative (under 50 characters)</li>
+                    </ul>
+                </section>
+            </section>
+        </article>
+
+        <!-- git push -->
+        <article class="command-card">
+            <header class="command-header">
+                <h2><code class="command-name">git push</code></h2>
+                <span class="command-full">Upload to Remote</span>
+            </header>
+            
+            <section class="command-content">
+                <section class="description">
+                    <h3>What does it do?</h3>
+                    <p>Uploads your local commits to a remote repository (like GitHub). This shares your code with others.</p>
+                </section>
+
+                <section class="example">
+                    <h3>Example:</h3>
+                    <article class="code-block">
+                        <code>$ git push origin main</code>
+                        <code class="comment"># Pushes main branch to GitHub</code>
+                    </article>
+                    <article class="code-block">
+                        <code>$ git push -u origin new-feature</code>
+                        <code class="comment"># Pushes and sets up tracking for a new branch</code>
+                    </article>
+                    <article class="code-block">
+                        <code>$ git push</code>
+                        <code class="comment"># If tracking is already set up</code>
+                    </article>
+                </section>
+
+                <section class="use-case">
+                    <h3>When to use it:</h3>
+                    <ul>
+                        <li>When you want to share your code with others</li>
+                        <li>To backup your work to GitHub</li>
+                        <li>Before asking someone for code review</li>
+                    </ul>
+                </section>
+            </section>
+        </article>
+
+        <!-- git pull -->
+        <article class="command-card">
+            <header class="command-header">
+                <h2><code class="command-name">git pull</code></h2>
+                <span class="command-full">Download from Remote</span>
+            </header>
+            
+            <section class="command-content">
+                <section class="description">
+                    <h3>What does it do?</h3>
+                    <p>Fetches and merges changes from the remote repository to your local copy. Important when working in teams.</p>
+                </section>
+
+                <section class="example">
+                    <h3>Example:</h3>
+                    <article class="code-block">
+                        <code>$ git pull origin main</code>
+                        <code class="comment"># Fetches latest changes from GitHub</code>
+                    </article>
+                    <article class="code-block">
+                        <code>$ git pull</code>
+                        <code class="comment"># If tracking is set up</code>
+                    </article>
+                </section>
+
+                <section class="use-case">
+                    <h3>When to use it:</h3>
+                    <ul>
+                        <li>Before you start working (to get the latest version)</li>
+                        <li>When others have pushed changes</li>
+                        <li>To sync local copy with GitHub</li>
+                    </ul>
+                </section>
+
+                <article class="tip-advice">
+                    <strong>💡 Pro-tip:</strong> Always run <code>git pull</code> before you start working, especially in team projects!
+                </article>
+            </section>
+        </article>
+
+        <!-- git clone -->
+        <article class="command-card">
+            <header class="command-header">
+                <h2><code class="command-name">git clone</code></h2>
+                <span class="command-full">Copy Repository</span>
+            </header>
+            
+            <section class="command-content">
+                <section class="description">
+                    <h3>What does it do?</h3>
+                    <p>Downloads a complete copy of a repository from GitHub to your machine.</p>
+                </section>
+
+                <section class="example">
+                    <h3>Example:</h3>
+                    <article class="code-block">
+                        <code>$ git clone https://github.com/user/repo.git</code>
+                        <code class="comment"># Downloads repository from GitHub</code>
+                    </article>
+                    <article class="code-block">
+                        <code>$ git clone https://github.com/user/repo.git my-project</code>
+                        <code class="comment"># Downloads to a specific folder</code>
+                    </article>
+                </section>
+
+                <section class="use-case">
+                    <h3>When to use it:</h3>
+                    <ul>
+                        <li>First time working with an existing project</li>
+                        <li>When contributing to open source</li>
+                        <li>To get a local copy of a GitHub repo</li>
+                    </ul>
+                </section>
+            </section>
+        </article>
+
+        <section class="pro-tips" style="margin-top: 3rem;">
+            <article class="pro-tip-card">
+                <h3>🎯 Typical Git Workflow</h3>
+                <article class="code-block">
+                    <code>$ git status                    <span class="comment"># 1. See what has changed</span></code>
+                    <code>$ git add .                     <span class="comment"># 2. Add all changes</span></code>
+                    <code>$ git commit -m "Description"   <span class="comment"># 3. Commit with message</span></code>
+                    <code>$ git push origin main          <span class="comment"># 4. Push to GitHub</span></code>
+                </article>
+            </article>
+
+            <article class="pro-tip-card">
+                <h3>🔧 Useful Git Commands</h3>
                 <ul>
-                    <li><strong>git init</strong> - Initialize a repository</li>
-                    <li><strong>git status</strong> - Check repository status</li>
-                    <li><strong>git add</strong> - Stage changes</li>
-                    <li><strong>git commit</strong> - Save changes</li>
-                    <li><strong>git push</strong> - Upload changes</li>
-                    <li><strong>git pull</strong> - Download updates</li>
+                    <li><code>git diff</code> - See what has changed since last commit</li>
+                    <li><code>git log --oneline</code> - View commit history</li>
+                    <li><code>git branch</code> - List all branches</li>
+                    <li><code>git checkout -b new-branch</code> - Create and switch to new branch</li>
+                    <li><code>git stash</code> - Temporarily store changes</li>
+                    <li><code>git remote -v</code> - See which GitHub repo you're connected to</li>
                 </ul>
             </article>
+        </section>
+
+        <section class="next-steps">
+            <h2>Become a Git Master</h2>
+            <p>Check out tips and tricks to become even more efficient</p>
+            <a href="tips.html" class="btn-primary">See Tips & Tricks →</a>
         </section>
     </main>
 
     <footer>
-        <p>&copy; 2026 CLI Info and Help Page</p>
+        <p>&copy; 2026 CLI Guide | Made by students for students</p>
     </footer>
+
+    <script src="../assets/js/main.js"></script>
 </body>
 </html>

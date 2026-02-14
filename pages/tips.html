@@ -3,51 +3,275 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Info and help page for CLI commandoline</title>
+    <title>CLI Tips & Tricks - Command Line Guide</title>
     <link rel="stylesheet" href="/assets/css/style.css">
     <link rel="stylesheet" href="/assets/css/theme.css">
 </head>
 <body>
     <header>
-        <nav>
-            <ul>
-                <li><a href="../index.html">Home</a></li>
-                <li><a href="/pages/about.html">About</a></li>
-                <li><a href="/pages/basics.html">Basics</a></li>
-                <li><a href="/pages/file-system.html">File System</a></li>
-                <li><a href="/pages/git.html">Git</a></li>
-                <li><a href="/pages/tips.html">Tips</a></li>
-            </ul>
-        </nav>
-    </header>
-    <main>
-        <h1>CLI Tips & Tricks</h1>
-        
-        <section>
-            <article>
-                <h2>Command Line Shortcuts</h2>
-                <p>Here are some useful shortcuts to speed up your command line workflow:</p>
+        <section class="header-content">
+            <h1 class="logo">CLI Guide</h1>
+            <nav>
                 <ul>
-                    <li><code>Ctrl + A</code>: Move cursor to the beginning of the line</li>
-                    <li><code>Ctrl + E</code>: Move cursor to the end of the line</li>
-                    <li><code>Ctrl + U</code>: Clear from cursor to the beginning of the line</li>
-                    <li><code>Ctrl + K</code>: Clear from cursor to the end of the line</li>
-                    <li><code>Ctrl + W</code>: Delete the word before the cursor</li>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="/pages/about.html">About</a></li>
+                    <li><a href="/pages/basics.html">Basics</a></li>
+                    <li><a href="/pages/file-system.html">File System</a></li>
+                    <li><a href="/pages/git.html">Git</a></li>
+                    <li><a href="/pages/tips.html" class="active">Tips</a></li>
                 </ul>
-            </article>
-            <article>   
-                <h2>Helpful Tips</h2>
-                <ul>
-                    <li>Use arrow keys to browse command history</li>
-                    <li>Press Tab to autocomplete commands</li>
-                    <li>Be careful with destructive commands like <code>rm</code></li>
-                    <li>Use clear commit messages in Git</li>
-                </ul>
-            </article>
+            </nav>
         </section>
-        </main>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <h1>CLI Tips & Tricks</h1>
+            <p class="subtitle">Speed up your workflow with keyboard shortcuts and helpful techniques</p>
+        </section>
+
+        <section class="tip-section">
+            <header class="section-header">
+                <h2>⌨️ Keyboard Shortcuts</h2>
+                <p>Master these shortcuts to work faster in the terminal</p>
+            </header>
+
+            <section class="tips-grid">
+                <article class="tip-card">
+                    <section class="shortcut-key">
+                        <kbd>Ctrl</kbd> + <kbd>A</kbd>
+                    </section>
+                    <h3>Jump to Start</h3>
+                    <p>Moves your cursor to the beginning of the line. Perfect when you need to fix something at the start of a long command.</p>
+                </article>
+
+                <article class="tip-card">
+                    <section class="shortcut-key">
+                        <kbd>Ctrl</kbd> + <kbd>E</kbd>
+                    </section>
+                    <h3>Jump to End</h3>
+                    <p>Moves your cursor to the end of the line. Useful after using arrow keys to navigate through history.</p>
+                </article>
+
+                <article class="tip-card">
+                    <section class="shortcut-key">
+                        <kbd>Ctrl</kbd> + <kbd>U</kbd>
+                    </section>
+                    <h3>Clear Line (Before)</h3>
+                    <p>Deletes everything from cursor to the beginning. Quick way to start over without backspacing.</p>
+                </article>
+
+                <article class="tip-card">
+                    <section class="shortcut-key">
+                        <kbd>Ctrl</kbd> + <kbd>K</kbd>
+                    </section>
+                    <h3>Clear Line (After)</h3>
+                    <p>Deletes everything from cursor to the end. Handy when you want to keep the start but change the rest.</p>
+                </article>
+
+                <article class="tip-card">
+                    <section class="shortcut-key">
+                        <kbd>Ctrl</kbd> + <kbd>W</kbd>
+                    </section>
+                    <h3>Delete Word</h3>
+                    <p>Removes the word before the cursor. Much faster than holding backspace.</p>
+                </article>
+
+                <article class="tip-card">
+                    <section class="shortcut-key">
+                        <kbd>Ctrl</kbd> + <kbd>L</kbd>
+                    </section>
+                    <h3>Clear Screen</h3>
+                    <p>Same as typing <code>clear</code>. Gives you a fresh, clean terminal window.</p>
+                </article>
+
+                <article class="tip-card">
+                    <section class="shortcut-key">
+                        <kbd>Ctrl</kbd> + <kbd>C</kbd>
+                    </section>
+                    <h3>Cancel Command</h3>
+                    <p>Stops the current running command. Essential when something is stuck or taking too long.</p>
+                </article>
+
+                <article class="tip-card">
+                    <section class="shortcut-key">
+                        <kbd>Ctrl</kbd> + <kbd>D</kbd>
+                    </section>
+                    <h3>Exit Terminal</h3>
+                    <p>Closes the terminal session. Same as typing <code>exit</code>.</p>
+                </article>
+
+                <article class="tip-card">
+                    <section class="shortcut-key">
+                        <kbd>↑</kbd> <kbd>↓</kbd>
+                    </section>
+                    <h3>Command History</h3>
+                    <p>Browse through previously used commands. Press up to find that long command you typed earlier.</p>
+                </article>
+
+                <article class="tip-card">
+                    <section class="shortcut-key">
+                        <kbd>Tab</kbd>
+                    </section>
+                    <h3>Auto-complete</h3>
+                    <p>Completes file names, folder names, and commands. Type a few letters and press Tab to save time.</p>
+                </article>
+            </section>
+        </section>
+
+        <section class="tip-section warning-section">
+            <header class="section-header">
+                <h2>⚠️ Common Mistakes to Avoid</h2>
+                <p>Learn from these common beginner errors</p>
+            </header>
+
+            <section class="mistake-list">
+                <article class="mistake-card">
+                    <section class="mistake-icon">🗑️</section>
+                    <h3>Be Careful with <code>rm</code></h3>
+                    <p>The <code>rm</code> command permanently deletes files. There's no trash bin or undo.</p>
+                    <article class="code-block danger">
+                        <code>$ rm -rf /</code>
+                        <code class="comment"># ❌ NEVER DO THIS - Deletes everything!</code>
+                    </article>
+                    <p class="tip-advice"><strong>Tip:</strong> Always double-check the file name before pressing Enter. Use <code>ls</code> first to verify.</p>
+                </article>
+
+                <article class="mistake-card">
+                    <section class="mistake-icon">📁</section>
+                    <h3>Check Your Location</h3>
+                    <p>Running commands in the wrong directory is a common mistake.</p>
+                    <article class="code-block">
+                        <code>$ pwd</code>
+                        <code class="comment"># Always check where you are first</code>
+                    </article>
+                    <p class="tip-advice"><strong>Tip:</strong> Use <code>pwd</code> before running important commands.</p>
+                </article>
+
+                <article class="mistake-card">
+                    <section class="mistake-icon">🔒</section>
+                    <h3>Don't Overuse <code>sudo</code></h3>
+                    <p>Running commands as administrator (sudo) can be dangerous if you're not sure what the command does.</p>
+                    <article class="code-block danger">
+                        <code>$ sudo rm important-file</code>
+                        <code class="comment"># ❌ Bypasses safety checks</code>
+                    </article>
+                    <p class="tip-advice"><strong>Tip:</strong> Only use <code>sudo</code> when you understand the command and really need it.</p>
+                </article>
+            </section>
+        </section>
+
+        <section class="tip-section">
+            <header class="section-header">
+                <h2>💡 Pro Tips</h2>
+                <p>Level up your command line skills</p>
+            </header>
+
+            <section class="pro-tips">
+                <article class="pro-tip-card">
+                    <h3>Use Tab Completion</h3>
+                    <p>Instead of typing full file names, type the first few letters and press <kbd>Tab</kbd>. The terminal will auto-complete it for you.</p>
+                    <article class="code-block">
+                        <code>$ cd Doc<kbd>[Tab]</kbd></code>
+                        <code class="output">$ cd Documents/</code>
+                    </article>
+                </article>
+
+                <article class="pro-tip-card">
+                    <h3>Search Command History</h3>
+                    <p>Press <kbd>Ctrl</kbd> + <kbd>R</kbd> and start typing to search through your command history. Much faster than pressing up arrow 50 times.</p>
+                    <article class="code-block">
+                        <code>(reverse-i-search)`git': git commit -m "fix bug"</code>
+                    </article>
+                </article>
+
+                <article class="pro-tip-card">
+                    <h3>Create Aliases for Common Commands</h3>
+                    <p>Make shortcuts for commands you use often. Add these to your <code>.bashrc</code> or <code>.zshrc</code> file:</p>
+                    <article class="code-block">
+                        <code>alias ll='ls -la'</code>
+                        <code>alias gs='git status'</code>
+                        <code>alias ..='cd ..'</code>
+                    </article>
+                </article>
+
+                <article class="pro-tip-card">
+                    <h3>Use <code>&&</code> to Chain Commands</h3>
+                    <p>Run multiple commands in sequence. The next command only runs if the previous one succeeds.</p>
+                    <article class="code-block">
+                        <code>$ mkdir new-project && cd new-project && git init</code>
+                    </article>
+                </article>
+
+                <article class="pro-tip-card">
+                    <h3>Read the Error Messages</h3>
+                    <p>When something goes wrong, the terminal tells you why. Read the error message carefully—it usually explains the problem.</p>
+                    <article class="code-block">
+                        <code>$ cd nonexistent-folder</code>
+                        <code class="output error">cd: no such file or directory: nonexistent-folder</code>
+                    </article>
+                </article>
+
+                <article class="pro-tip-card">
+                    <h3>Use <code>history</code> Command</h3>
+                    <p>See all your recent commands with <code>history</code>. You can even re-run a specific command by number.</p>
+                    <article class="code-block">
+                        <code>$ history</code>
+                        <code class="output">  1  cd Documents</code>
+                        <code class="output">  2  ls -la</code>
+                        <code class="output">  3  git status</code>
+                        <code>$ !2</code>
+                        <code class="comment"># Runs command #2 (ls -la)</code>
+                    </article>
+                </article>
+            </section>
+        </section>
+
+        <section class="tip-section platform-section">
+            <header class="section-header">
+                <h2>🖥️ Platform Differences</h2>
+                <p>Important differences between operating systems</p>
+            </header>
+
+            <section class="platform-grid">
+                <article class="platform-card">
+                    <h3>🍎 Mac / Linux</h3>
+                    <ul>
+                        <li>Uses <code>/</code> for paths (e.g., <code>/Users/name</code>)</li>
+                        <li>Home directory: <code>~</code> or <code>/Users/name</code></li>
+                        <li>Terminal app: Terminal, iTerm2</li>
+                        <li>Shell: Usually bash or zsh</li>
+                        <li><code>ls</code> command works by default</li>
+                    </ul>
+                </article>
+
+                <article class="platform-card">
+                    <h3>🪟 Windows</h3>
+                    <ul>
+                        <li>Uses <code>\</code> for paths (e.g., <code>C:\Users\name</code>)</li>
+                        <li>Home directory: <code>%USERPROFILE%</code></li>
+                        <li>Terminal app: Command Prompt, PowerShell, Windows Terminal</li>
+                        <li>Shell: CMD or PowerShell</li>
+                        <li>Use <code>dir</code> instead of <code>ls</code> (or install Git Bash)</li>
+                    </ul>
+                </article>
+
+                <article class="platform-tip">
+                    <h3>💡 Recommendation for Windows Users</h3>
+                    <p>Install <strong>Git Bash</strong> or use <strong>WSL (Windows Subsystem for Linux)</strong> to get a Unix-like terminal experience. This makes following tutorials much easier since most guides use Mac/Linux commands.</p>
+                </article>
+            </section>
+        </section>
+
+        <section class="next-steps">
+            <h2>Want to learn more?</h2>
+            <p>Check out the basics page to master fundamental commands.</p>
+            <a href="/pages/basics.html" class="btn-primary">← Back to Basics</a>
+        </section>
+    </main>
+
     <footer>
-        <p>&copy; 2026 CLI Info and Help Page</p>
+        <p>&copy; 2026 CLI Guide | Made for beginners by beginners</p>
     </footer>
 </body>
 </html>
