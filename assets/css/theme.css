@@ -1,0 +1,20 @@
+:root {
+    --dark-mode-background-color: #333;
+    --dark-mode-text-color: #fff;
+    --light-mode-background-color: #f5f5f5;
+    --light-mode-text-color: #333;
+}
+
+@media (prefers-color-scheme: dark) {
+    body {
+        background-color: var(--dark-mode-background-color);
+        color: var(--dark-mode-text-color);
+    }
+}
+
+@media (prefers-color-scheme: light) {
+    body {
+        background-color: var(--light-mode-background-color);
+        color: var(--light-mode-text-color);
+    }
+}
